@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Product Cards</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 2rem;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .demo-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .events-log {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 4px;
+            padding: 1rem;
+            margin-top: 1rem;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+        
+        .event-item {
+            padding: 0.5rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .event-item:last-child {
+            border-bottom: none;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        input, button {
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        button {
+            background: #2c5aa0;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background: #1e3d6f;
+        }
+
+
+        product-card > img[slot="image"] {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            display: block;
+            background: #f5f5f5;
+        }
+
+        product-card {
+            display: block;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem;
+            max-width: 300px;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <header>
+            <h1>Our Product Cards</h1>
+        </header>
+
+        <main>
+           
+            <section class="demo-section" aria-labelledby="dynamic-heading">
+                <h2 id="dynamic-heading">Dynamic Product Card</h2>
+                
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="productName">Product Name:</label>
+                        <input type="text" id="productName" value="Custom Product" placeholder="Enter product name">
+                    </div>
+                    <div class="control-group">
+                        <label for="productPrice">Price:</label>
+                        <input type="text" id="productPrice" value="49.99" placeholder="Enter price">
+                    </div>
+                    <div class="control-group">
+                        <label>Actions:</label>
+                        <button onclick="updateProduct()">Update Product</button>
+                    </div>
+                </div>
+                
+                <product-card id="dynamicProduct" name="Custom Product" price="49.99">
+                    <img slot="image" src="https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-air-digitalmat-gallery-1-202509?wid=728&hei=666&fmt=p-jpg&qlt=95&.v=cjBEZlU5bVdKZEVBTk45K09QMzAwRzYrc3EwZ1VoVGgyY0J1bS9COCtuaHZibThWRUlEV2tlZ2JSNmpmUlp1TlFuOTJXc2JVdks4czlZWHJTOHkzNkg4SnkwY0diclR3aWNnek5QTEFaZFJTQUVRUTlnK3lQb1JpbFNKUS9EeSs" alt="Custom Product">
+                    <span slot="description">This is an iphone for updated product card for testing, nothing serious.</span>
+                </product-card>
+            </section>
+
+            
+            <section class="demo-section" aria-labelledby="products-heading">
+                <h2 id="products-heading">Product List</h2>
+                
+                <div class="products-grid">
+                    <article>
+                        <product-card id="Macbook" name="Apple Laptop" price="999.99">
+                            <img slot="image" src="https://www.apple.com/v/macbook-air/w/images/overview/design/color/design_top_skyblue__eepkvlvjzcia_large.jpg" alt="Apple Laptop">
+                            <span slot="description">High-performance apple laptop with latest processor and ample storage.</span>
+                        </product-card>
+                    </article>
+                    
+                    <article>
+                        <product-card id="Airpods Max" name="Apple Headphones" price="149.99">
+                            <img slot="image" src="https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/airpods-max-select-202409-midnight?wid=532&hei=582&fmt=png-alpha&.v=azQxRkVJKzd6V3J0aGNqWFhLMzBmdmVWNWdHYnp5cHkwMldsSElEOHpydzVnNEpSU25rZDdFWXRRajVqcEhqRlNIVjdYdVpHUzVnakg0UTYvWXlHaWNzNkh1dXhBL3hoTFhpMitUTmx4MTMrNmVjbmk5c1V4VVk2VEt3TGcxekg" alt="Apple Headphones">
+                            <span slot="description">Noise-cancelling wireless headphones with premium sound quality.</span>
+                        </product-card>
+                    </article>
+                    
+                    <article>
+                        <product-card id="Iphone 17" name="Smartphone" price="699.99">
+                            <img slot="image" src="https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-16-finish-select-202409-6-1inch-pink?wid=5120&hei=2880&fmt=webp&qlt=90&.v=UXp1U3VDY3IyR1hNdHZwdFdOLzg1V0tFK1lhSCtYSGRqMUdhR284NTN4OUtONFJuV1pCdWVXaWp6ZXpQQi9FWXF2TWlpSzUzejRCZGt2SjJUNGl1VEE4bm1RcmlWRWp2eDN1WHNkSjNmUmJqTWwxUjR3emtKcFNGYngyU0EvOWU&traceId=1" alt="Smartphone">
+                            <span slot="description">Latest smartphone with advanced camera and long battery life.</span>
+                        </product-card>
+                    </article>
+                </div>
+            </section>
+
+            <!-- //Events Log Section -->
+            <section class="demo-section" aria-labelledby="events-heading">
+                <h2 id="events-heading">Purchase Events Log</h2>
+                <div id="eventsLog" class="events-log"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="product-card.js"></script>
+    
+    <script>
+        // Event logging
+        const eventsLog = document.getElementById('eventsLog');
+        
+        function logEvent(message) {
+            const eventItem = document.createElement('div');
+            eventItem.className = 'event-item';
+            eventItem.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            eventsLog.prepend(eventItem);
+        }
+
+        // Listen for purchase events from all product cards
+        document.addEventListener('purchase', (e) => {
+            logEvent(`💰 Purchase: ${e.detail.name} - $${e.detail.price}`);
+            console.log('Purchase event detail:', e.detail);
+        });
+
+        // Dynamic product update function
+        function updateProduct() {
+            const product = document.getElementById('dynamicProduct');
+            const name = document.getElementById('productName').value;
+            const price = document.getElementById('productPrice').value;
+            
+            product.setAttribute('name', name);
+            product.setAttribute('price', price);
+            
+            logEvent(`Product updated: ${name} - $${price}`);
+        }
+
+        logEvent('Product Card demo started');
+    </script>
+</body>
+</html>
